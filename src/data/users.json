@@ -1,0 +1,38 @@
+{
+  "8273924319": {
+    "id": "8273924319",
+    "nome": "",
+    "xp": 0,
+    "level": 1,
+    "coins": 0,
+    "bank": 0,
+    "lastXpTime": 0,
+    "lastDaily": 0,
+    "lastWork": 0,
+    "lastMine": 0,
+    "mensagens": 0,
+    "comandos": 0,
+    "reputacao": 0,
+    "joinedAt": 1784949809057,
+    "dailyStreak": 0,
+    "badge": "🌱"
+  },
+  "6696233455": {
+    "id": "6696233455",
+    "nome": "",
+    "xp": 0,
+    "level": 1,
+    "coins": 0,
+    "bank": 0,
+    "lastXpTime": 0,
+    "lastDaily": 0,
+    "lastWork": 0,
+    "lastMine": 0,
+    "mensagens": 0,
+    "comandos": 0,
+    "reputacao": 1,
+    "joinedAt": 1784950032638,
+    "dailyStreak": 0,
+    "badge": "🌱"
+  }
+}
