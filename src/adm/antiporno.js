@@ -49,17 +49,22 @@ Analise esta imagem e responda APENAS com um JSON neste formato:
   "motivo": "breve descrição do que foi detectado"
 }
 
-Considere NSFW (nsfw: true) se a imagem contiver:
-- Pornografia ou nudez explícita
-- Conteúdo sexualmente sugestivo
-- Hentai ou desenhos adultos
+VOCÊ DEVE considerar NSFW (nsfw: true) se a imagem contiver:
+- Pornografia, nudez ou genitália explícita
+- Conteúdo sexualmente sugestivo (poses, roupas íntimas, atos sexuais)
+- Hentai, ecchi, ou qualquer desenho/ilustração com conotação sexual
+- Desenhos adultos de personagens femininas com roupas provocantes
 - Violência extrema ou gore
+- Figurinhas ou ilustrações com conteúdo adulto
 
-Considere SFW (nsfw: false) se for:
+VOCÊ DEVE considerar SFW (nsfw: false) se for:
 - Imagem normal do dia a dia
 - Pessoas vestidas normalmente
 - Desenhos/fotos sem conteúdo adulto
-- Memes, texto, paisagens, comidas, etc.
+- Memes, texto, paisagens, comidas
+- Personagens de anime vestidos normalmente
+
+IMPORTANTE: Seja rigoroso. Figurinhas e ilustrações com teor adulto TAMBÉM devem ser marcadas como nsfw.
 `;
 
     Logger.command(null, null, `${logPrefix} Chamando Gemini API...`);

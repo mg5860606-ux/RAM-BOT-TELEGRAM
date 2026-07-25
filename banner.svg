@@ -1,98 +1,217 @@
-<svg width="1200" height="400" xmlns="http://www.w3.org/2000/svg">
-  <!-- Fundo gradiente -->
+<svg width="1200" height="400" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    <!-- Gradiente do céu anime -->
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0a2e;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#2d1b4e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4a1942;stop-opacity:1" />
     </linearGradient>
-    <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+
+    <!-- Gradiente neon rosa -->
+    <linearGradient id="neonPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b9d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c44dff;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Gradiente neon azul -->
+    <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7b2ff7;stop-opacity:1" />
     </linearGradient>
+
+    <!-- Brilho suave -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- Fundo -->
-  <rect width="1200" height="400" fill="url(#bgGradient)"/>
+  <!-- Fundo céu anime -->
+  <rect width="1200" height="400" fill="url(#skyGradient)"/>
 
-  <!-- Efeito de neon ao fundo -->
-  <circle cx="100" cy="50" r="150" fill="#00d4ff" opacity="0.1"/>
-  <circle cx="1100" cy="350" r="200" fill="#0099ff" opacity="0.1"/>
+  <!-- Luar -->
+  <circle cx="950" cy="80" r="50" fill="#ffe4f0" opacity="0.3" filter="url(#glowStrong)"/>
+  <circle cx="950" cy="80" r="35" fill="#fff0f5" opacity="0.5"/>
 
-  <!-- Ícone do Bot (Robô) -->
-  <g transform="translate(150, 100)">
-    <!-- Cabeça do robô -->
-    <rect x="20" y="10" width="80" height="80" rx="10" fill="none" stroke="#00d4ff" stroke-width="3"/>
-    
-    <!-- Olhos -->
-    <circle cx="40" cy="35" r="8" fill="#00d4ff"/>
-    <circle cx="80" cy="35" r="8" fill="#00d4ff"/>
-    
-    <!-- Antena esquerda -->
-    <line x1="35" y1="5" x2="30" y2="-15" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="30" cy="-15" r="4" fill="#00d4ff"/>
-    
-    <!-- Antena direita -->
-    <line x1="85" y1="5" x2="90" y2="-15" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="90" cy="-15" r="4" fill="#00d4ff"/>
-    
-    <!-- Corpo -->
-    <rect x="30" y="100" width="60" height="70" rx="5" fill="none" stroke="#00d4ff" stroke-width="3"/>
-    
-    <!-- Painéis no corpo -->
-    <rect x="40" y="110" width="15" height="20" fill="none" stroke="#0099ff" stroke-width="2"/>
-    <rect x="65" y="110" width="15" height="20" fill="none" stroke="#0099ff" stroke-width="2"/>
-    <rect x="40" y="140" width="40" height="15" fill="none" stroke="#0099ff" stroke-width="2"/>
-    
-    <!-- Braços -->
-    <line x1="30" y1="120" x2="0" y2="120" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="0" cy="120" r="5" fill="#00d4ff"/>
-    
-    <line x1="90" y1="120" x2="120" y2="120" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="120" cy="120" r="5" fill="#00d4ff"/>
-    
-    <!-- Pernas -->
-    <line x1="45" y1="170" x2="40" y2="200" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="40" cy="200" r="4" fill="#00d4ff"/>
-    
-    <line x1="75" y1="170" x2="80" y2="200" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="80" cy="200" r="4" fill="#00d4ff"/>
+  <!-- Estrelas -->
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="100" cy="50" r="1.5"/>
+    <circle cx="250" cy="30" r="1"/>
+    <circle cx="400" cy="70" r="1.5"/>
+    <circle cx="550" cy="20" r="1"/>
+    <circle cx="700" cy="45" r="1.5"/>
+    <circle cx="850" cy="60" r="1"/>
+    <circle cx="1050" cy="35" r="1.5"/>
+    <circle cx="150" cy="90" r="1"/>
+    <circle cx="500" cy="100" r="1"/>
+    <circle cx="300" cy="120" r="0.8"/>
+    <circle cx="650" cy="85" r="0.8"/>
+    <circle cx="1150" cy="70" r="1.2"/>
   </g>
 
-  <!-- Texto principal -->
-  <text x="350" y="120" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#ffffff">
+  <!-- Pétalas de sakura caindo -->
+  <g fill="#ffb7c5" opacity="0.7" filter="url(#glow)">
+    <!-- Pétala 1 -->
+    <g transform="translate(150, 60) rotate(25)">
+      <ellipse cx="0" cy="0" rx="6" ry="3"/>
+    </g>
+    <!-- Pétala 2 -->
+    <g transform="translate(350, 130) rotate(-15)">
+      <ellipse cx="0" cy="0" rx="5" ry="2.5"/>
+    </g>
+    <!-- Pétala 3 -->
+    <g transform="translate(800, 45) rotate(40)">
+      <ellipse cx="0" cy="0" rx="7" ry="3"/>
+    </g>
+    <!-- Pétala 4 -->
+    <g transform="translate(1050, 110) rotate(-30)">
+      <ellipse cx="0" cy="0" rx="5" ry="2"/>
+    </g>
+    <!-- Pétala 5 -->
+    <g transform="translate(250, 200) rotate(60)">
+      <ellipse cx="0" cy="0" rx="6" ry="2.5"/>
+    </g>
+    <!-- Pétala 6 -->
+    <g transform="translate(900, 180) rotate(-45)">
+      <ellipse cx="0" cy="0" rx="5" ry="2"/>
+    </g>
+    <!-- Pétala 7 -->
+    <g transform="translate(550, 250) rotate(20)">
+      <ellipse cx="0" cy="0" rx="4" ry="2"/>
+    </g>
+    <!-- Pétala 8 -->
+    <g transform="translate(700, 140) rotate(-60)">
+      <ellipse cx="0" cy="0" rx="6" ry="3"/>
+    </g>
+  </g>
+
+  <!-- Flores de sakura decorativas -->
+  <g filter="url(#glow)">
+    <!-- Flor sakura 1 -->
+    <g transform="translate(80, 300)">
+      <circle cx="0" cy="-8" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="7" cy="-3" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="5" cy="6" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="-5" cy="6" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="-7" cy="-3" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="0" cy="0" r="2" fill="#ff69b4"/>
+    </g>
+    <!-- Flor sakura 2 -->
+    <g transform="translate(1120, 280) scale(0.8)">
+      <circle cx="0" cy="-8" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="7" cy="-3" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="5" cy="6" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="-5" cy="6" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="-7" cy="-3" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="0" cy="0" r="2" fill="#ff69b4"/>
+    </g>
+    <!-- Flor sakura 3 -->
+    <g transform="translate(600, 350) scale(0.6)">
+      <circle cx="0" cy="-8" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="7" cy="-3" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="5" cy="6" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="-5" cy="6" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="-7" cy="-3" r="4" fill="#ffb7c5" opacity="0.8"/>
+      <circle cx="0" cy="0" r="2" fill="#ff69b4"/>
+    </g>
+  </g>
+
+  <!-- Moldura neon decorativa -->
+  <rect x="20" y="15" width="1160" height="370" rx="15" fill="none" stroke="url(#neonPink)" stroke-width="2" opacity="0.4" filter="url(#glow)"/>
+
+  <!-- Avatar/Logo - Ícone robô anime -->
+  <g transform="translate(130, 120)">
+    <!-- Círculo de fundo -->
+    <circle cx="70" cy="70" r="75" fill="none" stroke="url(#neonPink)" stroke-width="2" opacity="0.5"/>
+    <circle cx="70" cy="70" r="70" fill="#2d1b4e" opacity="0.8"/>
+
+    <!-- Cabeça do robô anime -->
+    <rect x="35" y="25" width="70" height="60" rx="12" fill="none" stroke="url(#neonBlue)" stroke-width="3" filter="url(#glow)"/>
+    
+    <!-- Olhos brilhantes -->
+    <circle cx="50" cy="50" r="7" fill="#00d4ff" filter="url(#glow)"/>
+    <circle cx="88" cy="50" r="7" fill="#00d4ff" filter="url(#glow)"/>
+    <circle cx="50" cy="50" r="3" fill="#ffffff"/>
+    <circle cx="88" cy="50" r="3" fill="#ffffff"/>
+    
+    <!-- Sorriso -->
+    <line x1="50" y1="68" x2="90" y2="68" stroke="#ff6b9d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M55,70 Q70,78 85,70" fill="none" stroke="#ff6b9d" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Antenas -->
+    <line x1="45" y1="20" x2="40" y2="0" stroke="url(#neonPink)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="40" cy="0" r="4" fill="#ff6b9d" filter="url(#glow)"/>
+    <line x1="95" y1="20" x2="100" y2="0" stroke="url(#neonPink)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="100" cy="0" r="4" fill="#ff6b9d" filter="url(#glow)"/>
+
+    <!-- Corpo -->
+    <rect x="40" y="90" width="60" height="50" rx="6" fill="none" stroke="url(#neonBlue)" stroke-width="2.5"/>
+    <rect x="50" y="98" width="15" height="15" rx="3" fill="#00d4ff" opacity="0.3"/>
+    <rect x="75" y="98" width="15" height="15" rx="3" fill="#00d4ff" opacity="0.3"/>
+    <rect x="50" y="118" width="40" height="10" rx="3" fill="#ff6b9d" opacity="0.3"/>
+  </g>
+
+  <!-- Título principal com gradiente -->
+  <text x="330" y="140" font-family="'Segoe UI', 'Arial', sans-serif" font-size="68" font-weight="900" fill="url(#neonPink)" filter="url(#glow)">
     RAM BOT
   </text>
   
-  <text x="350" y="180" font-family="Arial, sans-serif" font-size="48" fill="#00d4ff">
+  <text x="330" y="195" font-family="'Segoe UI', 'Arial', sans-serif" font-size="40" font-weight="700" fill="url(#neonBlue)" filter="url(#glow)">
     TELEGRAM
   </text>
 
+  <!-- Linha decorativa -->
+  <line x1="330" y1="215" x2="830" y2="215" stroke="url(#neonPink)" stroke-width="1.5" opacity="0.6"/>
+
   <!-- Tagline -->
-  <text x="350" y="240" font-family="Arial, sans-serif" font-size="24" fill="#a0a0a0">
-    Multifunctional Bot for Telegram
+  <text x="330" y="250" font-family="'Segoe UI', 'Arial', sans-serif" font-size="20" fill="#c0a0c0" font-style="italic">
+    𓆩✨𓆪  Segurança • Diversão • Poder  𓆩✨𓆪
   </text>
 
-  <!-- Recursos destacados -->
-  <g font-family="Arial, sans-serif" font-size="16" fill="#00d4ff">
-    <!-- Leveling -->
-    <circle cx="380" cy="290" r="3" fill="#00d4ff"/>
-    <text x="395" y="295">Leveling System</text>
+  <!-- Recursos destacados em boxes neon -->
+  <g font-family="'Segoe UI', 'Arial', sans-serif" font-size="14" fill="#e0c0e0">
+    <!-- Box 1 -->
+    <rect x="330" y="275" width="150" height="28" rx="14" fill="none" stroke="#ff6b9d" stroke-width="1.5" opacity="0.5"/>
+    <text x="405" y="294" text-anchor="middle" fill="#ffb7c5">🛡️ Moderação</text>
     
-    <!-- RPG -->
-    <circle cx="700" cy="290" r="3" fill="#00d4ff"/>
-    <text x="715" y="295">RPG Adventures</text>
+    <!-- Box 2 -->
+    <rect x="500" y="275" width="150" height="28" rx="14" fill="none" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+    <text x="575" y="294" text-anchor="middle" fill="#80dfff">🎮 Diversão</text>
     
-    <!-- Economy -->
-    <circle cx="380" cy="330" r="3" fill="#00d4ff"/>
-    <text x="395" y="335">Economy System</text>
+    <!-- Box 3 -->
+    <rect x="670" y="275" width="150" height="28" rx="14" fill="none" stroke="#c44dff" stroke-width="1.5" opacity="0.5"/>
+    <text x="745" y="294" text-anchor="middle" fill="#c080ff">🤖 IA</text>
     
-    <!-- Admin -->
-    <circle cx="700" cy="330" r="3" fill="#00d4ff"/>
-    <text x="715" y="335">Admin Commands</text>
+    <!-- Box 4 -->
+    <rect x="330" y="315" width="150" height="28" rx="14" fill="none" stroke="#ff69b4" stroke-width="1.5" opacity="0.5"/>
+    <text x="405" y="334" text-anchor="middle" fill="#ffb7c5">🔞 Anti-Porno</text>
+    
+    <!-- Box 5 -->
+    <rect x="500" y="315" width="150" height="28" rx="14" fill="none" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+    <text x="575" y="334" text-anchor="middle" fill="#80dfff">🎵 YouTube</text>
+    
+    <!-- Box 6 -->
+    <rect x="670" y="315" width="150" height="28" rx="14" fill="none" stroke="#c44dff" stroke-width="1.5" opacity="0.5"/>
+    <text x="745" y="334" text-anchor="middle" fill="#c080ff">⚡ Anti-Link</text>
   </g>
 
+  <!-- Linhas decorativas neon nas laterais -->
+  <line x1="30" y1="30" x2="30" y2="370" stroke="url(#neonPink)" stroke-width="2" opacity="0.3" filter="url(#glow)"/>
+  <line x1="1170" y1="30" x2="1170" y2="370" stroke="url(#neonPink)" stroke-width="2" opacity="0.3" filter="url(#glow)"/>
+
   <!-- Rodapé -->
-  <text x="600" y="380" font-family="Arial, sans-serif" font-size="14" fill="#808080" text-anchor="middle">
-    © 2026 CORVO DEV • github.com/mg5860606-ux/RAM-BOT-TELEGRAM
+  <text x="600" y="380" font-family="'Segoe UI', 'Arial', sans-serif" font-size="12" fill="#806080" text-anchor="middle">
+    © 2026 CORVO DEV • github.com/mg5860606-ux/RAM-BOT-TELEGRAM • 🌸 Feito com amor
   </text>
 </svg>
