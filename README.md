@@ -33,7 +33,7 @@ O RAM BOT é um bot multifuncional para Telegram pensado para trazer uma combina
 
 Ele nasceu para ser modular, expansível e com uma identidade forte, já pronto para crescer com novas funções.
 
-> 🎯 Inspirado no Ram-MD WhatsApp Bot, agora com uma versão robusta e moderna no Telegram.
+> 🎯 Inspirado no Bochecha-ia WhatsApp Bot, agora com uma versão robusta e moderna no Telegram.
 
 ---
 
@@ -139,18 +139,23 @@ Obtenha a chave gratuita em [aistudio.google.com](https://aistudio.google.com).
 ram-telegram/
 ├── index.js
 ├── banner.svg
+├── package.json
+├── package-lock.json
+├── .env.example
+├── .gitignore
+├── README.md
 ├── src/
 │   ├── bot.js
 │   ├── config.js
 │   ├── adm/
+│   ├── data/
+│   ├── dono/
+│   ├── ia/
+│   ├── media/
 │   ├── membros/
 │   ├── menus/
-│   ├── utils/
 │   ├── middleware/
-│   └── data/
-├── .env.example
-├── package.json
-└── README.md
+│   └── utils/
 ```
 
 ---
