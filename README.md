@@ -99,7 +99,7 @@ MIT — consulte o arquivo LICENSE para detalhes.
 **CORVO DEV**
 
 - GitHub: [@mg5860606-ux](https://github.com/mg5860606-ux)
-- Telegram: [@corvo_dev](https://t.me/corvo_dev)
+- Telegram: [@corvo_dev](https://t.me/CORVO291)
 
 ## ⚠️ Aviso de segurança
 
