@@ -43,7 +43,7 @@ Edite o arquivo `.env` com suas credenciais:
 BOT_TOKEN=seu_token_do_botfather_aqui
 OWNER_ID=seu_id_do_telegram
 BOT_NAME=RamBot
-OWNER_NAME=CORVO DEV
+OWNER_NAME=CORVO291
 ```
 
 ### 4. Inicie o bot
@@ -96,10 +96,10 @@ MIT — consulte o arquivo LICENSE para detalhes.
 
 ## 👤 Autor
 
-**CORVO DEV**
+**CORVO291**
 
 - GitHub: [@mg5860606-ux](https://github.com/mg5860606-ux)
-- Telegram: [@corvo_dev](https://t.me/CORVO291)
+- Telegram: [@CORVO291](https://t.me/CORVO291)
 
 ## ⚠️ Aviso de segurança
 

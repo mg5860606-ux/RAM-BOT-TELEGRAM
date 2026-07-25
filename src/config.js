@@ -11,7 +11,7 @@ const config = {
   botName: process.env.BOT_NAME || 'RamBot',
   prefix: process.env.PREFIX || '/',
   ownerId: Number(process.env.OWNER_ID) || 0,
-  ownerName: process.env.OWNER_NAME || 'CORVO DEV',
+  ownerName: process.env.OWNER_NAME || 'CORVO291',
 
   // Canais
   channelId: process.env.CHANNEL_ID || '',

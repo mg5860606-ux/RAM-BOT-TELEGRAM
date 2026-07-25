@@ -77,7 +77,7 @@ class Logger {
     const art = chalk.cyan(`
 ╔═══════════════════════════════════════════════╗
 ║      🌫️ RAM BOT — TELEGRAM EDITION 🌫️        ║
-║         © CORVO DEV - Version ${config.version}          ║
+║         © CORVO291 - Version ${config.version}          ║
 ╚═══════════════════════════════════════════════╝
     `);
     console.log(art);

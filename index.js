@@ -1,7 +1,7 @@
 /**
  * 🌫️ RAM TELEGRAM - ENTRY POINT
  * Baseado no Ram-MD WhatsApp Bot
- * © CORVO DEV
+ * © CORVO291
  */
 
 // Configurar dotenv primeiro
