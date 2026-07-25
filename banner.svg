@@ -1,0 +1,98 @@
+<svg width="1200" height="400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo gradiente -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="1200" height="400" fill="url(#bgGradient)"/>
+
+  <!-- Efeito de neon ao fundo -->
+  <circle cx="100" cy="50" r="150" fill="#00d4ff" opacity="0.1"/>
+  <circle cx="1100" cy="350" r="200" fill="#0099ff" opacity="0.1"/>
+
+  <!-- Ícone do Bot (Robô) -->
+  <g transform="translate(150, 100)">
+    <!-- Cabeça do robô -->
+    <rect x="20" y="10" width="80" height="80" rx="10" fill="none" stroke="#00d4ff" stroke-width="3"/>
+    
+    <!-- Olhos -->
+    <circle cx="40" cy="35" r="8" fill="#00d4ff"/>
+    <circle cx="80" cy="35" r="8" fill="#00d4ff"/>
+    
+    <!-- Antena esquerda -->
+    <line x1="35" y1="5" x2="30" y2="-15" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="30" cy="-15" r="4" fill="#00d4ff"/>
+    
+    <!-- Antena direita -->
+    <line x1="85" y1="5" x2="90" y2="-15" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="90" cy="-15" r="4" fill="#00d4ff"/>
+    
+    <!-- Corpo -->
+    <rect x="30" y="100" width="60" height="70" rx="5" fill="none" stroke="#00d4ff" stroke-width="3"/>
+    
+    <!-- Painéis no corpo -->
+    <rect x="40" y="110" width="15" height="20" fill="none" stroke="#0099ff" stroke-width="2"/>
+    <rect x="65" y="110" width="15" height="20" fill="none" stroke="#0099ff" stroke-width="2"/>
+    <rect x="40" y="140" width="40" height="15" fill="none" stroke="#0099ff" stroke-width="2"/>
+    
+    <!-- Braços -->
+    <line x1="30" y1="120" x2="0" y2="120" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="120" r="5" fill="#00d4ff"/>
+    
+    <line x1="90" y1="120" x2="120" y2="120" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="120" cy="120" r="5" fill="#00d4ff"/>
+    
+    <!-- Pernas -->
+    <line x1="45" y1="170" x2="40" y2="200" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="40" cy="200" r="4" fill="#00d4ff"/>
+    
+    <line x1="75" y1="170" x2="80" y2="200" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="80" cy="200" r="4" fill="#00d4ff"/>
+  </g>
+
+  <!-- Texto principal -->
+  <text x="350" y="120" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#ffffff">
+    RAM BOT
+  </text>
+  
+  <text x="350" y="180" font-family="Arial, sans-serif" font-size="48" fill="#00d4ff">
+    TELEGRAM
+  </text>
+
+  <!-- Tagline -->
+  <text x="350" y="240" font-family="Arial, sans-serif" font-size="24" fill="#a0a0a0">
+    Multifunctional Bot for Telegram
+  </text>
+
+  <!-- Recursos destacados -->
+  <g font-family="Arial, sans-serif" font-size="16" fill="#00d4ff">
+    <!-- Leveling -->
+    <circle cx="380" cy="290" r="3" fill="#00d4ff"/>
+    <text x="395" y="295">Leveling System</text>
+    
+    <!-- RPG -->
+    <circle cx="700" cy="290" r="3" fill="#00d4ff"/>
+    <text x="715" y="295">RPG Adventures</text>
+    
+    <!-- Economy -->
+    <circle cx="380" cy="330" r="3" fill="#00d4ff"/>
+    <text x="395" y="335">Economy System</text>
+    
+    <!-- Admin -->
+    <circle cx="700" cy="330" r="3" fill="#00d4ff"/>
+    <text x="715" y="335">Admin Commands</text>
+  </g>
+
+  <!-- Rodapé -->
+  <text x="600" y="380" font-family="Arial, sans-serif" font-size="14" fill="#808080" text-anchor="middle">
+    © 2026 CORVO DEV • github.com/mg5860606-ux/RAM-BOT-TELEGRAM
+  </text>
+</svg>

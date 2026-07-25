@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="banner.svg" alt="RAM-BOT-TELEGRAM" width="100%">
+</div>
+
 # 🤖 RAM-BOT-TELEGRAM
 
 Um bot multifuncional para Telegram baseado no projeto **Ram-MD WhatsApp Bot**, com sistema de leveling, RPG, economia, comandos de admin e muito mais!
