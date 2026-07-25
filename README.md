@@ -4,13 +4,21 @@
 
 # 🤖 RAM-BOT-TELEGRAM
 
-Um bot multifuncional para Telegram com arquitetura própria, apresentando sistema de leveling, RPG, economia, comandos de admin e muito mais!
+Bot multifuncional para Telegram com arquitetura modular, menus administrativos, proteção de grupos e recursos extras como boas-vindas, anti-link, anti-porno e organização por pastas específicas em src.
+
+## ✨ Recursos principais
+
+- Menu principal e menu administrativo
+- Comandos para gerenciar grupos e membros
+- Proteções automáticas com anti-link e anti-porno
+- Boas-vindas para novos participantes
+- Estrutura organizada para expansão de comandos e utilidades
 
 ## 📋 Requisitos
 
-- **Node.js** 16.0.0 ou superior
-- **npm** ou **yarn**
-- **Token do Bot** do Telegram (obtenha em [@BotFather](https://t.me/BotFather))
+- Node.js 16 ou superior
+- npm ou yarn
+- Token do bot obtido no [@BotFather](https://t.me/BotFather)
 
 ## 🚀 Instalação
 
@@ -25,12 +33,12 @@ cd ram-telegram
 npm install
 ```
 
-### 3. Configure o arquivo `.env`
+### 3. Configure o arquivo .env
 ```bash
 cp .env.example .env
 ```
 
-Edite o arquivo `.env` e preencha:
+Edite o arquivo `.env` com suas credenciais:
 ```env
 BOT_TOKEN=seu_token_do_botfather_aqui
 OWNER_ID=seu_id_do_telegram
@@ -43,144 +51,48 @@ OWNER_NAME=CORVO DEV
 npm start
 ```
 
-Para desenvolvimento com auto-reload:
+Para desenvolvimento com reinicialização automática:
 ```bash
 npm run dev
 ```
 
-## 📱 Funcionalidades
-
-### 🎮 Sistema de Leveling
-- Ganhe XP por mensagens
-- Suba de nível e ganhe reputação
-- `ranking` - Veja o ranking do servidor
-- `perfil` - Veja seu perfil e estatísticas
-- `reputacao` - Dê reputação para membros
-
-### 💰 Sistema de Economia
-- `daily` - Colete recompensa diária
-- `work` - Trabalhe e ganhe ouro
-- `mine` - Minere e ganhe ouro
-- `roleta` - Jogue na roleta
-- `depositar/dep` - Deposite ouro
-- `sacar` - Saque ouro
-
-### 🗡️ Sistema de RPG
-- Escolha uma classe (Guerreiro, Assassino, Mago, Arqueiro, Caçador das Sombras)
-- Explore dungeons e combata monstros
-- Equipe armas e armaduras
-- Forme guildas com outros jogadores
-- `rpg` - Acesse o menu principal do RPG
-
-### 👑 Comandos de Admin
-- `ban` - Banir usuário
-- `unban` - Desbanir usuário
-- `broadcast` - Enviar mensagem para todos
-- `say` - Fazer o bot falar
-- `eval` - Executar código JavaScript (apenas dono)
-
-### 📊 Utilitários
-- `ping` - Veja a latência do bot
-- `info` - Informações do bot
-- `avatar` - Veja o avatar de um usuário
-- `menu` - Menu principal do bot
-
-### 🛡️ Proteção de Grupos
-- **Anti-Link** automático
-- `antilink` - Configurar proteção de links
-- `lista` - Listar membros do grupo
-- `bemvindo` - Mensagem de boas-vindas
-
-## 📁 Estrutura do Projeto
-
-```
-ram-telegram/
-├── src/
-│   ├── bot.js                 # Inicialização do bot
-│   ├── config.js              # Configurações
-│   ├── commands/
-│   │   ├── admin.js           # Comandos de admin
-│   │   ├── economy.js         # Sistema de economia
-│   │   ├── group.js           # Proteção de grupos
-│   │   ├── leveling.js        # Sistema de leveling
-│   │   ├── menu.js            # Menu principal
-│   │   └── rpg.js             # Sistema de RPG
-│   ├── middleware/
-│   │   └── logger.js          # Sistema de logs
-│   └── utils/
-│       ├── helpers.js         # Funções auxiliares
-│       ├── levelingManager.js # Gerenciador de leveling
-│       └── rpgEngine.js       # Motor do RPG
-├── index.js                   # Entry point
-├── package.json
-├── .env.example
-└── README.md
-```
-
-## ⚙️ Configuração Avançada
-
-### Classes do RPG
-
-| Classe | HP | Força | Defesa | Agilidade | Magia |
-|--------|----|----|--------|-----------|-------|
-| Guerreiro | 120 | 12 | 7 | 4 | 2 |
-| Assassino | 95 | 10 | 4 | 11 | 3 |
-| Mago | 85 | 4 | 3 | 5 | 13 |
-| Arqueiro | 100 | 9 | 5 | 9 | 4 |
-| Caçador das Sombras | 130 | 13 | 8 | 10 | 10 |
-
-### Monstros
-
-- **Goblin Sombrio** - HP: 85, ATK: 12, DEF: 4, EXP: 35, Ouro: 60
-- **Lobo de Presas** - HP: 95, ATK: 14, DEF: 5, EXP: 40, Ouro: 70
-- **Esqueleto Guerreiro** - HP: 110, ATK: 16, DEF: 7, EXP: 55, Ouro: 90
-- **Orc Berserker** - HP: 140, ATK: 20, DEF: 8, EXP: 75, Ouro: 120
-
-### Cooldowns
-
-```javascript
-{
-  command: 3000,        // 3 segundos
-  daily: 86400000,      // 24 horas
-  work: 3600000,        // 1 hora
-  mine: 300000,         // 5 minutos
-  fight: 60000          // 1 minuto
-}
-```
-
-## 🔧 Variáveis de Ambiente
+## 🔧 Variáveis de ambiente
 
 | Variável | Descrição | Obrigatório |
 |----------|-----------|------------|
-| `BOT_TOKEN` | Token do BotFather | ✅ |
+| `BOT_TOKEN` | Token do bot gerado pelo BotFather | ✅ |
 | `OWNER_ID` | ID do dono do bot | ✅ |
-| `BOT_NAME` | Nome do bot | ❌ |
-| `OWNER_NAME` | Nome do dono | ❌ |
-| `CHANNEL_ID` | ID do canal (opcional) | ❌ |
-| `GROUP_ID` | ID do grupo (opcional) | ❌ |
+| `BOT_NAME` | Nome exibido para o bot | ❌ |
+| `OWNER_NAME` | Nome do responsável pelo bot | ❌ |
+| `PREFIX` | Prefixo de comandos (opcional) | ❌ |
+| `CHANNEL_ID` | ID de canal opcional | ❌ |
+| `GROUP_ID` | ID de grupo opcional | ❌ |
+
+## 🗂️ Estrutura do projeto
+
+- `src/bot.js` — inicialização e registro dos comandos
+- `src/config.js` — leitura das variáveis de ambiente
+- `src/adm/` — módulos de administração e proteção
+- `src/menus/` — menus interativos do bot
+- `src/utils/` — utilidades auxiliares
 
 ## 📝 Logs
 
-Os logs são salvos com timestamp e categorização:
-- ✅ OK - Operação bem-sucedida
-- ⚠️ WARN - Aviso
-- ❌ ERROR - Erro
-- ℹ️ INFO - Informação
-- 🔗 CONNECTION - Conexão
+Os logs são registrados com categoria e timestamp para facilitar o acompanhamento do funcionamento.
 
 ## 🤝 Contribuindo
 
-Faça um fork do projeto, crie uma branch para sua feature e envie um pull request!
+Faça um fork, crie uma branch para sua alteração e envie um pull request.
 
 ```bash
-git checkout -b feature/MinhaFeature
-git commit -am 'Adiciona MinhaFeature'
-git push origin feature/MinhaFeature
+git checkout -b feature/minha-feature
+git commit -m "Adiciona minha feature"
+git push origin feature/minha-feature
 ```
 
 ## 📄 Licença
 
-MIT - Veja o arquivo LICENSE para detalhes
+MIT — consulte o arquivo LICENSE para detalhes.
 
 ## 👤 Autor
 
@@ -189,17 +101,12 @@ MIT - Veja o arquivo LICENSE para detalhes
 - GitHub: [@mg5860606-ux](https://github.com/mg5860606-ux)
 - Telegram: [@corvo_dev](https://t.me/corvo_dev)
 
-## 🙏 Agradecimentos
+## ⚠️ Aviso de segurança
 
-- Desenvolvido com ❤️ usando [Telegraf.js](https://telegraf.js.org/)
-- Comunidade Node.js e Telegram Developer Community
-
-## ⚠️ Aviso de Segurança
-
-**NUNCA** compartilhe seu `BOT_TOKEN` ou `OWNER_ID` em repositórios públicos. Use um arquivo `.env` local e adicione à `.gitignore`.
+Nunca compartilhe seu `BOT_TOKEN` ou `OWNER_ID` em repositórios públicos. Mantenha as informações sensíveis em um arquivo `.env` local.
 
 ---
 
-**Status:** 🟢 Ativo e Funcional  
-**Última Atualização:** 25/07/2026  
+**Status:** 🟢 Ativo e funcional  
+**Última atualização:** 25/07/2026  
 **Versão:** 1.0.0
