@@ -185,4 +185,4 @@ async function rmadverterHandler(ctx) {
   return ctx.reply(`✅ Advertencia removida! ${target.user.first_name} agora tem ${restantes} advertencia(s).`);
 }
 
-module.exports = { adverterHandler, rmadverterHandler };
+module.exports = { adverterHandler, rmadverterHandler, addWarn, getWarns };

@@ -81,11 +81,19 @@ async function totagHandler(ctx) {
     // na parte invisivel
     for (let i = 0; i < membros.length; i++) {
       const offset = textoVisivel.length + i;
+      const u = membros[i].user; // ChatMember.user = objeto User
       entities.push({
         type: 'text_mention',
         offset: offset,
         length: 1,
-        user: { id: membros[i].id }
+        user: {
+          id: u.id,
+          is_bot: u.is_bot || false,
+          first_name: u.first_name || '',
+          last_name: u.last_name || '',
+          username: u.username || '',
+          language_code: u.language_code || '',
+        }
       });
     }
 

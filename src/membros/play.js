@@ -12,7 +12,8 @@ const ffmpegPath = require('ffmpeg-static');
 const Logger = require('../middleware/logger');
 
 async function playHandler(ctx) {
-  const query = ctx.payload.trim();
+  // Extrai a query: primeiro tenta ctx.payload (comando normal), depois ctx.message.text (chamado via IA)
+  const query = (ctx.payload || (ctx.message.text || '').replace(/^\/\w+@?\w*\s*/, '')).trim();
 
   if (!query) {
     return ctx.reply('🎵 Como usar: /play nome da musica\n\nExemplo: /play alone');

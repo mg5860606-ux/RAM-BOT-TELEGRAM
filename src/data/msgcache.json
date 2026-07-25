@@ -1,178 +1,906 @@
 {
   "chats": {
     "-1002525659091": {
-      "ultimoMsgId": 15322,
+      "ultimoMsgId": 15795,
       "messages": {
-        "15290": {
+        "15610": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784964925,
+          "data": 1785005752,
+          "reportado": false,
+          "tipo": "outro"
+        },
+        "15611": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785005752,
+          "reportado": true,
+          "tipo": "outro"
+        },
+        "15629": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785005752,
+          "reportado": false,
+          "tipo": "outro"
+        },
+        "15680": {
+          "userId": 8626521483,
+          "nome": "jenny",
+          "username": "jenny_barrosz",
+          "data": 1785005842,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/menu@corvo_div_bot"
+          "texto": "que djabo é isso"
         },
-        "15292": {
+        "15681": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784965060,
+          "data": 1785005852,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/play@corvo_div_bot"
+          "texto": "Seja bem vindo kkakakakakaka"
         },
-        "15294": {
-          "userId": 8273924319,
-          "nome": "CORVO",
-          "username": "CORVO291",
-          "data": 1784965069,
+        "15682": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785005927,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/play alone"
+          "texto": "A do Gemini eu uso como modelo principal e pro Mac  eu uso o deepseek pro"
         },
-        "15297": {
+        "15683": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784965455,
+          "data": 1785005933,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/play Eminem - Not Afraid"
+          "texto": "Ia deseja boas vindas pro povo ai"
         },
-        "15300": {
+        "15686": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784965553,
+          "data": 1785005955,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Free ?"
+        },
+        "15687": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785005970,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Dora"
+        },
+        "15688": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785005974,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "D"
+        },
+        "15689": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006045,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Os 2 são ótimos"
+        },
+        "15690": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006075,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ja pesquisou sobre opencode ? E muito foda deixa qualquer coisa profissional"
+        },
+        "15691": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006100,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Já tem aqui"
+        },
+        "15692": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006117,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ia quero ouvir uma música motivacional"
+        },
+        "15694": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006160,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Usa o play"
+        },
+        "15695": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006186,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Muitoo bom"
+        },
+        "15697": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006237,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Diacho e isso kkkkk"
+        },
+        "15698": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006245,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "E msm coisa da Isa e do freebuff q eu te mandei"
+        },
+        "15699": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006259,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Você recarrega em dólar"
+        },
+        "15700": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006269,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Literalmente"
+        },
+        "15701": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006334,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Mais tem free ?"
+        },
+        "15702": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006389,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Infelizmente não porque aí é para usar via API"
+        },
+        "15703": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006391,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Com o tempo a gente vai aprendendo e vai ficando mais facil ainda programar com a ia"
+        },
+        "15704": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006409,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Tipo se voce manda a ia construir algo sozinho nao vai ficar legal"
+        },
+        "15705": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006458,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Mais se voce falar monta uma estrutura ( X ) pra tal projeto separa isso daquilo mota asim  a ia faz o projeto ficar foda"
+        },
+        "15706": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006650,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ia toca uma música motivacional pra mim"
+        },
+        "15709": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006705,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Vou montar outro Pc só pra Isa"
+        },
+        "15710": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006732,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Quando eu receber eu vou começar a comprar as peças"
+        },
+        "15711": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006747,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Diachooooo"
+        },
+        "15712": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006756,
           "reportado": false,
           "tipo": "figurinha",
-          "emoji": "🌟"
+          "emoji": "🐶"
         },
-        "15302": {
+        "15713": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006757,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Assim ela vai ser independente"
+        },
+        "15714": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784966054,
+          "data": 1785006784,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Vai ficar daora"
+        },
+        "15715": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006842,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Espero"
+        },
+        "15716": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006854,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "O bom e que pode deixar ela sem medo no pc"
+        },
+        "15717": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006895,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ia salva essa figurinha no meu pc"
+        },
+        "15718": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785006897,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ué e tu tem medo de deixar e"
+        },
+        "15720": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006954,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Tenho nada, eu deixo ja kkkkk"
+        },
+        "15721": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006974,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Na máquina que eu uso vou ate deixa um bot no pen-drive"
+        },
+        "15722": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785006993,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Se der pau e so formatar mais nao da nao"
+        },
+        "15723": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007030,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ia ativa o antiporno"
+        },
+        "15726": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007159,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ixeee azideia da ia kkkkkkkkkkk"
+        },
+        "15727": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007224,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ué"
+        },
+        "15729": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007248,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Qual provedor vc usa"
+        },
+        "15730": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007294,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Gemini flsh"
+        },
+        "15731": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007340,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "E nada"
+        },
+        "15732": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007360,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Sim kkkkkk"
+        },
+        "15733": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007370,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Porque?"
+        },
+        "15734": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007377,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Agora fiquei curioso"
+        },
+        "15735": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007379,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Gemini Tem esse vocabulário"
+        },
+        "15736": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007393,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Kakakakakak"
+        },
+        "15737": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007411,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "E o sistem.md"
+        },
+        "15738": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007480,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "/apistatus"
+        },
+        "15740": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007600,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Queria eu ter esse consumo"
+        },
+        "15742": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007624,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ta mandando errado"
+        },
+        "15743": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007657,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ia oi"
+        },
+        "15745": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007686,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "/apistatus@corvo_div_bot"
+        },
+        "15747": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007721,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Tô falando pô tá bom DMS"
+        },
+        "15748": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007730,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Tu conversa e pede esse tanto de coisa e usou só isso"
+        },
+        "15750": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007777,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "@isa_ai_official_bot quanto vc gastou de tokens hoje"
+        },
+        "15751": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007782,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Os arquivos aqui e pequeno deve ser por isso ela nao gasta muita leitura"
+        },
+        "15753": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007817,
+          "reportado": false,
+          "tipo": "foto",
+          "legenda": "",
+          "fileId": "AgACAgEAAyEFAASWin_TAAI9iWplDsmv45uB3V5YPPmHYaYIuu80AAJoDGsbGZooR9RCr1vq4plBAQADAgADeQADPQQ"
+        },
+        "15754": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007828,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Em uma média quanto você gasta por dia"
+        },
+        "15755": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007842,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "@isa_ai_official_bot"
+        },
+        "15757": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007905,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ta porra"
+        },
+        "15758": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785007910,
           "reportado": false,
           "tipo": "figurinha",
-          "emoji": "🤔"
+          "emoji": "👍"
         },
-        "15303": {
+        "15759": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784966061,
+          "data": 1785007941,
           "reportado": false,
-          "tipo": "figurinha",
-          "emoji": "🤔"
+          "tipo": "texto",
+          "texto": "Mano e minha ia ta abaixando toda imagem video figurinha quem anda aqui"
         },
-        "15304": {
+        "15760": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784966076,
+          "data": 1785007951,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Vou ate desliga esse antiporno"
+        },
+        "15761": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785007992,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "😗"
+        },
+        "15762": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785008018,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "O povo gosta de aviada os emoji"
+        },
+        "15763": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008037,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Kakakakkak"
+        },
+        "15764": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008100,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Os elogi daqui são gigante tanto emogi quanto as figs"
+        },
+        "15765": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008115,
           "reportado": false,
           "tipo": "figurinha",
           "emoji": "🤤"
         },
-        "15305": {
+        "15766": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784966545,
+          "data": 1785008288,
           "reportado": false,
-          "tipo": "texto",
-          "texto": "/ia bom dia amor"
+          "tipo": "figurinha",
+          "emoji": "🤤"
         },
-        "15307": {
+        "15767": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784966793,
+          "data": 1785008301,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd citura de mola"
+          "texto": "D"
         },
-        "15308": {
+        "15768": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784966834,
+          "data": 1785008461,
           "reportado": false,
-          "tipo": "texto",
-          "texto": "/menu@corvo_div_bot"
+          "tipo": "figurinha",
+          "emoji": "🤤"
         },
-        "15310": {
+        "15769": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784967115,
+          "data": 1785008537,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd alone"
+          "texto": "D"
         },
-        "15311": {
-          "userId": 8273924319,
-          "nome": "CORVO",
-          "username": "CORVO291",
-          "data": 1784967305,
+        "15770": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785008627,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd cintura de mola"
+          "texto": "Man c usa o opencode"
         },
-        "15312": {
+        "15771": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784967513,
+          "data": 1785008636,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd cintura de mola"
+          "texto": "Sim"
         },
-        "15314": {
+        "15772": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784967681,
+          "data": 1785008663,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd cintura de mola"
+          "texto": "To usando o freebuff que se me passou e o opencode"
         },
-        "15316": {
+        "15773": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784967799,
+          "data": 1785008675,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd cintura de mola"
+          "texto": "Quando um estará eu pulo pro outro"
         },
-        "15318": {
-          "userId": 8273924319,
-          "nome": "CORVO",
-          "username": "CORVO291",
-          "data": 1784968130,
+        "15774": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785008782,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd cintura de mola"
+          "texto": "Eu fui adicionar a Key da deepseek aqui no opencode e vi q o modelo deepseek v4 flash tá de graça"
         },
-        "15320": {
+        "15775": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784968239,
+          "data": 1785008846,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/playvd alone"
+          "texto": "Uai kkkkkkk"
         },
-        "15322": {
+        "15776": {
           "userId": 8273924319,
           "nome": "CORVO",
           "username": "CORVO291",
-          "data": 1784968258,
+          "data": 1785008870,
           "reportado": false,
           "tipo": "texto",
-          "texto": "/play stan"
+          "texto": "Entao nao compensa"
+        },
+        "15777": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785008873,
+          "reportado": false,
+          "tipo": "foto",
+          "legenda": "",
+          "fileId": "AgACAgEAAyEFAASWin_TAAI9oWplEulTz0Ij8cqwMaKTejzgbx_eAAJtDGsbGZooR4gHooWcJavjAQADAgADeAADPQQ"
+        },
+        "15778": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008909,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "E e oque voce ta pagando ?"
+        },
+        "15779": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785008927,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Tbm"
+        },
+        "15780": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008937,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ai e foda"
+        },
+        "15781": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008940,
+          "reportado": false,
+          "tipo": "figurinha",
+          "emoji": "🍼"
+        },
+        "15782": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008971,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "O bom e que voce ta pagando barato"
+        },
+        "15783": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785008997,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Coloca aquele mano la que mexe com ia aqui tambem"
+        },
+        "15784": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785009020,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Como e"
+        },
+        "15785": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009054,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Coloca aqui no grupo aquele mano que ta la no grupo de teste do WhatsApp"
+        },
+        "15786": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009063,
+          "reportado": false,
+          "tipo": "figurinha",
+          "emoji": "🤤"
+        },
+        "15787": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009066,
+          "reportado": false,
+          "tipo": "figurinha",
+          "emoji": "🐶"
+        },
+        "15789": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009075,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Aaaaaaaa mlk"
+        },
+        "15790": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009087,
+          "reportado": false,
+          "tipo": "figurinha",
+          "emoji": "🤤"
+        },
+        "15791": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009088,
+          "reportado": false,
+          "tipo": "figurinha",
+          "emoji": "🤔"
+        },
+        "15793": {
+          "userId": 8790778356,
+          "nome": "Davyf22l",
+          "username": "",
+          "data": 1785009092,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Ha bom"
+        },
+        "15794": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009106,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Kakakkakaka"
+        },
+        "15795": {
+          "userId": 8273924319,
+          "nome": "CORVO",
+          "username": "CORVO291",
+          "data": 1785009118,
+          "reportado": false,
+          "tipo": "texto",
+          "texto": "Agora deu certo"
         }
       }
     }

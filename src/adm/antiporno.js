@@ -18,6 +18,57 @@ const DATA_PATH = 'src/data/antiporno.json';
 const warnedNoAdmin = new Set();
 
 /**
+ * Extrai o primeiro frame de um vídeo usando ffmpeg
+ * Retorna buffer JPEG ou null se falhar
+ */
+function extractVideoFrame(videoBuffer) {
+  try {
+    const { execSync } = require('child_process');
+    const os = require('os');
+    const fs = require('fs');
+    const path = require('path');
+
+    // Testa se ffmpeg existe
+    try {
+      execSync('ffmpeg -version', { stdio: 'ignore', timeout: 3000 });
+    } catch (e) {
+      Logger.warn('[EXTRACT] ffmpeg nao encontrado');
+      return null;
+    }
+
+    const tmpDir = os.tmpdir();
+    const inputPath = path.join(tmpDir, `ap_input_${Date.now()}.webm`);
+    const outputPath = path.join(tmpDir, `ap_frame_${Date.now()}.jpg`);
+
+    fs.writeFileSync(inputPath, videoBuffer);
+
+    // Extrai o primeiro frame como JPEG
+    execSync(
+      `ffmpeg -y -i "${inputPath}" -vframes 1 -q:v 2 "${outputPath}"`,
+      { stdio: 'ignore', timeout: 10000 }
+    );
+
+    if (!fs.existsSync(outputPath)) {
+      Logger.warn('[EXTRACT] ffmpeg nao gerou frame');
+      fs.unlinkSync(inputPath);
+      return null;
+    }
+
+    const frameBuffer = fs.readFileSync(outputPath);
+
+    // Limpa arquivos temporários
+    try { fs.unlinkSync(inputPath); } catch (e) {}
+    try { fs.unlinkSync(outputPath); } catch (e) {}
+
+    Logger.command(null, null, `[EXTRACT] Frame extraido: ${frameBuffer.length} bytes`);
+    return frameBuffer;
+  } catch (err) {
+    Logger.warn(`[EXTRACT] Erro ao extrair frame: ${err.message}`);
+    return null;
+  }
+}
+
+/**
  * Verifica se uma imagem é NSFW usando Google Gemini Vision
  */
 async function checkNSFW(imageBuffer, logPrefix) {
@@ -37,7 +88,13 @@ async function checkNSFW(imageBuffer, logPrefix) {
     let mimeType = 'image/jpeg';
     if (imageBuffer[0] === 0x89 && imageBuffer[1] === 0x50) mimeType = 'image/png';
     else if (imageBuffer[0] === 0x47 && imageBuffer[1] === 0x49) mimeType = 'image/gif';
-    else if (imageBuffer[0] === 0x52 && imageBuffer[1] === 0x49) mimeType = 'image/webp';
+    else if (imageBuffer[0] === 0x52 && imageBuffer[1] === 0x49) {
+      // RIFF - pode ser WEBP ou AVI
+      if (imageBuffer[8] === 0x57 && imageBuffer[9] === 0x45 && imageBuffer[10] === 0x42 && imageBuffer[11] === 0x50) mimeType = 'image/webp';
+      else mimeType = 'video/avi';
+    }
+    // WEBM / Matroska
+    else if (imageBuffer[0] === 0x1A && imageBuffer[1] === 0x45 && imageBuffer[2] === 0xDF && imageBuffer[3] === 0xA3) mimeType = 'video/webm';
     Logger.command(null, null, `${logPrefix} mimeType detectado: ${mimeType}`);
 
     const prompt = `
@@ -92,6 +149,13 @@ IMPORTANTE: Seja rigoroso. Figurinhas e ilustrações com teor adulto TAMBÉM de
   } catch (err) {
     Logger.warn(`${logPrefix} Erro na API Gemini: ${err.message}`);
     if (err.stack) Logger.warn(`${logPrefix} Stack: ${err.stack.slice(0, 200)}`);
+    
+    // Se o Gemini BLOQUEOU a resposta (safety filter), é porque detectou NSFW
+    if (err.message?.includes('blocked') || err.message?.includes('SAFETY') || err.message?.includes('OTHER')) {
+      Logger.warn(`${logPrefix} Resposta BLOQUEADA pelo Gemini — tratando como NSFW!`);
+      return { isNSFW: true, detalhes: 'Bloqueado pelo filtro de segurança do Gemini (conteúdo impróprio detectado)' };
+    }
+    
     return { isNSFW: false, detalhes: `Erro: ${err.message}` };
   }
 }
@@ -160,12 +224,8 @@ async function antiPornoMiddleware(ctx, next) {
 
   if (ctx.message.sticker) {
     Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Sticker: animated=${ctx.message.sticker.is_animated}, video=${ctx.message.sticker.is_video}`);
-    if (ctx.message.sticker.is_animated || ctx.message.sticker.is_video) {
-      Logger.group(ctx.chat.id, ctx.chat.title, `⏭️ Figurinha animada/video de ${nome} pulada`);
-      return next();
-    }
     fileId = ctx.message.sticker.file_id;
-    tipo = 'figurinha';
+    tipo = ctx.message.sticker.is_animated ? 'figurinha animada' : ctx.message.sticker.is_video ? 'figurinha video' : 'figurinha';
   } else if (ctx.message.video) {
     fileId = ctx.message.video.thumb?.file_id;
     tipo = 'vídeo';
@@ -192,8 +252,20 @@ async function antiPornoMiddleware(ctx, next) {
     const response = await axios.get(link.href, { responseType: 'arraybuffer' });
     Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Baixado: ${response.data.length} bytes`);
 
-    const imageBuffer = Buffer.from(response.data);
+    let imageBuffer = Buffer.from(response.data);
     const logPrefix = `[DEBUG-AP ${ctx.chat.id}]`;
+
+    // Se for vídeo (WEBM), tenta extrair um frame pro Gemini
+    if (imageBuffer[0] === 0x1A && imageBuffer[1] === 0x45 && imageBuffer[2] === 0xDF && imageBuffer[3] === 0xA3) {
+      Logger.command(ctx.from?.id, nome, '[DEBUG-AP] Midia video detectada, tentando extrair frame...');
+      const frame = extractVideoFrame(imageBuffer);
+      if (frame) {
+        imageBuffer = frame;
+        Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Frame extraido com sucesso (${frame.length} bytes)`);
+      } else {
+        Logger.command(ctx.from?.id, nome, '[DEBUG-AP] Falha ao extrair frame, tentando video direto no Gemini...');
+      }
+    }
 
     Logger.command(ctx.from?.id, nome, '[DEBUG-AP] Verificando NSFW...');
     const result = await checkNSFW(imageBuffer, logPrefix);

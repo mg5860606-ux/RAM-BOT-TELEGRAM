@@ -1,0 +1,33 @@
+{
+  "total": {
+    "requests": 38,
+    "promptTokens": 263707,
+    "completionTokens": 2545,
+    "totalTokens": 274261
+  },
+  "daily": {
+    "2026-07-25": {
+      "requests": 38,
+      "promptTokens": 263707,
+      "completionTokens": 2545,
+      "totalTokens": 274261
+    }
+  },
+  "monthly": {
+    "2026-07": {
+      "requests": 38,
+      "promptTokens": 263707,
+      "completionTokens": 2545,
+      "totalTokens": 274261
+    }
+  },
+  "lastReset": "2026-07-25T20:11:03.490Z",
+  "startDate": "2026-07-25T19:24:35.728Z",
+  "sessions": 3,
+  "currentSession": {
+    "requests": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0
+  }
+}

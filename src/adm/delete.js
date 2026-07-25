@@ -44,7 +44,10 @@ async function deleteHandler(ctx) {
   }
 
   try {
+    // Apaga a mensagem respondida
     await ctx.deleteMessage(ctx.message.reply_to_message.message_id);
+    // Apaga o proprio comando /d tambem
+    await ctx.deleteMessage(ctx.message.message_id).catch(() => {});
     Logger.group(ctx.chat.id, ctx.chat.title, `Mensagem de ${ctx.message.reply_to_message.from?.first_name || 'desconhecido'} apagada por ${ctx.from.first_name}`);
   } catch (e) {
     if (e.description?.includes('not enough rights')) {

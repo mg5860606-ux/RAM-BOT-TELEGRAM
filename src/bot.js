@@ -14,6 +14,7 @@ const { playvidHandler } = require('./membros/playvid');
 const { channelHandler } = require('./membros/channel');
 const { statusHandler } = require('./membros/status');
 const { adverterHandler, rmadverterHandler } = require('./adm/advertencia');
+const { listanegraHandler, rmlistanegraHandler } = require('./adm/listanegra');
 const { menuadmHandler } = require('./menus/menuadm');
 const { antiLinkMiddleware, antilinkHandler } = require('./adm/antilink');
 const { banHandler } = require('./adm/ban');
@@ -22,23 +23,28 @@ const { deleteHandler } = require('./adm/delete');
 const { muteHandler, desmuteHandler } = require('./adm/mute');
 const { soadmMiddleware, soadmHandler } = require('./adm/soadm');
 const { fecharHandler, abrirHandler } = require('./adm/grupo');
+const { limparHandler } = require('./adm/limpar');
 const { totagHandler } = require('./adm/totag');
 const { bemvindoMiddleware, bemvindoHandler, legendabvHandler } = require('./adm/bemvindo');
 const { antiPornoMiddleware, antiPornoHandler } = require('./adm/antiporno');
 const { x9Middleware, x9Handler } = require('./adm/x9');
 const { cacheUsername } = require('./utils/usernameCache');
+const { trackMessage } = require('./utils/messageTracker');
 const { rankativoHandler } = require('./membros/rankativo');
 const { donoHandler } = require('./membros/dono');
 const { jogovHandler, rvHandler, jogovCallbacks } = require('./membros/jogovelha');
 const { eununcaHandler } = require('./membros/eununca');
 const { enqueteHandler } = require('./membros/enquete');
 const { pingHandler } = require('./membros/ping');
-const { iaHandler } = require('./membros/ia');
+const { iaHandler } = require('./ia/ia');
+const { initScheduler } = require('./ia/agent');
+const { incrementSession } = require('./ia/tokenTracker');
 const { climaHandler } = require('./membros/clima');
 const { avisarHandler } = require('./membros/avisar');
 const { encurtarHandler } = require('./membros/encurtar');
 const { perfilHandler } = require('./membros/perfil');
 const { alugarHandler } = require('./membros/alugar');
+const { apistatusHandler } = require('./membros/apistatus');
 const { addMessage, addCommand, addSticker, addImage, addVideo, addAudio, addDocument } = require('./adm/atividade');
 
 /**
@@ -57,6 +63,11 @@ function createBot() {
   bot.use(async (ctx, next) => {
     // Cacheia @username de quem enviou mensagem
     cacheUsername(ctx);
+
+    // Rastreia IDs de mensagens (pra poder deletar depois)
+    if (ctx.chat?.type?.includes('group') && ctx.message?.message_id) {
+      trackMessage(ctx.chat.id, ctx.message.message_id);
+    }
 
     // Rastreia atividade do usuario (so em grupos)
     if (ctx.chat?.type?.includes('group') && ctx.from?.id && ctx.message) {
@@ -156,12 +167,45 @@ function createBot() {
   bot.command('enquet', (ctx) => enqueteHandler(ctx));
   bot.command('ping', (ctx) => pingHandler(ctx));
   bot.command('ia', (ctx) => iaHandler(ctx));
+
+  // ===== TRIGGERS DA IA =====
+  // Privado: responde a QUALQUER mensagem (menos comandos)
+  // Grupo: responde se reply ao bot ou se começar com "ia"/"rambot"/"ram"
+  bot.on('text', (ctx, next) => {
+    const text = ctx.message.text || '';
+    const replyTo = ctx.message.reply_to_message;
+    const isPrivate = ctx.chat?.type === 'private';
+
+    // Pula se for comando (já tratado por bot.command)
+    if (text.startsWith('/')) return next();
+
+    // PRIVADO: qualquer mensagem vai pra IA
+    if (isPrivate) {
+      return iaHandler(ctx);
+    }
+
+    // GRUPO: só se responder o bot ou chamar pelo nome
+    const botId = ctx.botInfo?.id;
+    if (replyTo && botId && replyTo.from?.id === botId) {
+      return iaHandler(ctx);
+    }
+
+    if (/^(ia|rambot|ram)[\s,:;]|^ia$/i.test(text)) {
+      return iaHandler(ctx);
+    }
+
+    return next();
+  });
+
   bot.command('clima', (ctx) => climaHandler(ctx));
   bot.command('avisar', (ctx) => avisarHandler(ctx));
   bot.command('encurtar', (ctx) => encurtarHandler(ctx));
   bot.command('perfil', (ctx) => perfilHandler(ctx));
   bot.command('alugar', (ctx) => alugarHandler(ctx));
   bot.command('alugarbot', (ctx) => alugarHandler(ctx));
+  bot.command('apistatus', (ctx) => apistatusHandler(ctx));
+  bot.command('token', (ctx) => apistatusHandler(ctx));
+  bot.command('tokenstatus', (ctx) => apistatusHandler(ctx));
   bot.command('rv', (ctx) => rvHandler(ctx));
   bot.command('resetarvelha', (ctx) => rvHandler(ctx));
   bot.command('resetavelha', (ctx) => rvHandler(ctx));
@@ -171,6 +215,8 @@ function createBot() {
   bot.command('adverter', (ctx) => adverterHandler(ctx));
   bot.command('rmadverter', (ctx) => rmadverterHandler(ctx));
   bot.command('rmadvertencia', (ctx) => rmadverterHandler(ctx));
+  bot.command('listanegra', (ctx) => listanegraHandler(ctx));
+  bot.command('rmlistanegra', (ctx) => rmlistanegraHandler(ctx));
   bot.command('mute', (ctx) => muteHandler(ctx));
   bot.command('desmute', (ctx) => desmuteHandler(ctx));
   bot.command('soadm', (ctx) => soadmHandler(ctx));
@@ -179,6 +225,7 @@ function createBot() {
   bot.command('gpa', (ctx) => abrirHandler(ctx));
   bot.command('abrir', (ctx) => abrirHandler(ctx));
   bot.command('x9', (ctx) => x9Handler(ctx));
+  bot.command('limpar', (ctx) => limparHandler(ctx));
   bot.command('totag', (ctx) => totagHandler(ctx));
   bot.command('citar', (ctx) => totagHandler(ctx));
   bot.command('hidetag', (ctx) => totagHandler(ctx));
@@ -271,13 +318,17 @@ async function startBot() {
       { command: 'channel', description: '📢 Canal do bot' },
       { command: 'rankativo', description: '🏆 Ranking de atividade' },
       { command: 'status', description: '📊 Status do grupo' },
+      { command: 'listanegra', description: '🚫 Lista negra (banir membros)' },
+      { command: 'rmlistanegra', description: '✅ Remover da lista negra' },
       { command: 'adverter', description: '⚠️ Dar advertencia (3 = ban)' },
       { command: 'mute', description: '🔇 Silenciar membro' },
       { command: 'desmute', description: '🔊 Tirar mute' },
+      { command: 'limpar', description: '🧹 Limpar mensagens recentes do grupo' },
       { command: 'soadm', description: '🛡️ So admins podem usar comandos' },
       { command: 'fechar', description: '🔒 Fechar grupo' },
       { command: 'abrir', description: '🔓 Abrir grupo' },
       { command: 'totag', description: '📢 Marcar todos (responda msg)' },
+      { command: 'apistatus', description: '📊 Status da API Gemini' },
       { command: 'help', description: '❓ Ajuda' },
     ]);
 
@@ -290,6 +341,13 @@ async function startBot() {
     } else {
       Logger.info('Nenhum webhook configurado. Usando polling.');
     }
+
+    // Inicializa o agendador de tarefas da IA
+    initScheduler(bot);
+    Logger.info('Agendador de tarefas IA iniciado!');
+
+    // Inicializa o rastreador de tokens (marca nova sessão)
+    incrementSession();
 
     await bot.launch();
     Logger.success(`Bot @${botInfo.username} está online! 🚀`);
