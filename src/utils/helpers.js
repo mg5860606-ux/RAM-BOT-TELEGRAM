@@ -88,22 +88,6 @@ function getRandom(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function parseDuration(seconds) {
-  if (!seconds || seconds <= 0) return '0 segundos';
-  const days = Math.floor(seconds / 86400);
-  const hours = Math.floor((seconds % 86400) / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const secs = seconds % 60;
-  
-  const parts = [];
-  if (days > 0) parts.push(`${days}d`);
-  if (hours > 0) parts.push(`${hours}h`);
-  if (minutes > 0) parts.push(`${minutes}m`);
-  if (secs > 0) parts.push(`${secs}s`);
-  
-  return parts.join(' ');
-}
-
 // ========== MENÇÕES & FORMATAÇÃO DE TEXTO ==========
 
 function mentionUser(userId, name) {
@@ -139,61 +123,6 @@ function link(text, url) {
   return `[${text}](${url})`;
 }
 
-// ========== MENU ==========
-
-function getMenuText(ctx, config) {
-  const time = getTime();
-  const date = getDate();
-  const userName = ctx.from.first_name || 'Usuário';
-  
-  return `
-╔══════════════════╗
-║    🌫️ *${config.botName}* 🌫️    ║
-╚══════════════════╝
-
-*Olá, ${userName}!* 👋
-*Data:* ${date}
-*Hora:* ${time}
-
-╭━━━━━━━━━━━━━━━━╮
-┃ *📋 COMANDOS DISPONÍVEIS* ┃
-╰━━━━━━━━━━━━━━━━╯
-
-*🎮 DIVERSÃO*
-╭━━━━━━━━━━━━━━╮
-┃ /rpg - Sistema RPG completo
-┃ /perfil - Seu perfil
-┃ /daily - Recompensa diária
-┃ /work - Trabalhar
-┃ /mine - Minerar
-┃ /roleta - Roleta Russa
-╰━━━━━━━━━━━━━━╯
-
-*👥 GRUPO*
-╭━━━━━━━━━━━━━━╮
-┃ /bemvindo - Configurar bem-vindo
-┃ /antilink - Anti-link
-┃ /lista - Listar membros
-╰━━━━━━━━━━━━━━╯
-
-*⚙️ UTILITÁRIOS*
-╭━━━━━━━━━━━━━━╮
-┃ /ping - Latência do bot
-┃ /info - Informações do bot
-┃ /avatar - Avatar do usuário
-╰━━━━━━━━━━━━━━╯
-
-*🛡️ ADMIN*
-╭━━━━━━━━━━━━━━╮
-┃ /ban - Banir usuário
-┃ /unban - Desbanir
-┃ /broadcast - Mensagem global
-╰━━━━━━━━━━━━━━╯
-
-> *© ${config.ownerName}*
-  `.trim();
-}
-
 module.exports = {
   getTime,
   getDate,
@@ -206,7 +135,6 @@ module.exports = {
   shuffle,
   sleep,
   getRandom,
-  parseDuration,
   mentionUser,
   escapeMarkdown,
   bold,
@@ -214,5 +142,4 @@ module.exports = {
   code,
   pre,
   link,
-  getMenuText,
 };

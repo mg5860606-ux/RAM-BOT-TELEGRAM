@@ -1,5 +1,6 @@
 /**
  * ⚙️ RAM TELEGRAM - CONFIGURAÇÃO
+ * Baseado no Ram-MD WhatsApp Bot
  */
 
 require('dotenv').config();
@@ -24,15 +25,15 @@ const config = {
   version: '1.0.0',
   timezone: 'America/Sao_Paulo',
 
+  // Google Gemini (NSFW detection / AI)
+  geminiKey: process.env.GEMINI_API_KEY || '',
+
   // MongoDB (opcional - se quiser usar no futuro)
   mongodbUri: process.env.MONGODB_URI || '',
 
   // Cooldowns (em ms)
   cooldowns: {
     command: 3000,
-    daily: 86400000, // 24h
-    work: 3600000,   // 1h
-    mine: 300000,    // 5min
     fight: 60000,    // 1min
   },
 
