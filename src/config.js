@@ -1,6 +1,5 @@
 /**
  * ⚙️ RAM TELEGRAM - CONFIGURAÇÃO
- * Baseado no Ram-MD WhatsApp Bot
  */
 
 require('dotenv').config();

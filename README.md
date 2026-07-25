@@ -4,7 +4,7 @@
 
 # 🤖 RAM-BOT-TELEGRAM
 
-Um bot multifuncional para Telegram baseado no projeto **Ram-MD WhatsApp Bot**, com sistema de leveling, RPG, economia, comandos de admin e muito mais!
+Um bot multifuncional para Telegram com arquitetura própria, apresentando sistema de leveling, RPG, economia, comandos de admin e muito mais!
 
 ## 📋 Requisitos
 
@@ -191,8 +191,8 @@ MIT - Veja o arquivo LICENSE para detalhes
 
 ## 🙏 Agradecimentos
 
-- Baseado no projeto [Ram-MD WhatsApp Bot](https://github.com/ramdanks/Ram-MD)
 - Desenvolvido com ❤️ usando [Telegraf.js](https://telegraf.js.org/)
+- Comunidade Node.js e Telegram Developer Community
 
 ## ⚠️ Aviso de Segurança
 
