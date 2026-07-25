@@ -2,7 +2,7 @@
  * 🔞 RAM TELEGRAM - ANTI-PORNO
  * Detecta fotos, vídeos e figurinhas impróprias (Google Gemini AI)
  * /antiporno - toggle on/off
- * Usa a mesma IA do corvo-bot-ia: gemini-1.5-flash
+ * Usa Gemini 2.5 Flash - rápido, estável e multimodal
  * Precisa de GEMINI_API_KEY no .env (free em aistudio.google.com)
  */
 
@@ -14,28 +14,31 @@ const { loadJSON, saveJSON } = require('../utils/helpers');
 
 const DATA_PATH = 'src/data/antiporno.json';
 
+// Cache de grupos que ja avisamos sobre precisar ser admin
+const warnedNoAdmin = new Set();
+
 /**
  * Verifica se uma imagem é NSFW usando Google Gemini Vision
- * @param {Buffer} imageBuffer
- * @returns {Promise<{isNSFW: boolean, detalhes: string}>}
  */
-async function checkNSFW(imageBuffer) {
+async function checkNSFW(imageBuffer, logPrefix) {
   try {
     if (!config.geminiKey) {
-      Logger.warn('GEMINI_API_KEY não configurada! Crie uma chave grátis em aistudio.google.com');
+      Logger.warn(`${logPrefix} GEMINI_API_KEY não configurada!`);
       return { isNSFW: false, detalhes: 'Sem chave API' };
     }
 
+    Logger.command(null, null, `${logPrefix} Iniciando Gemini...`);
     const genAI = new GoogleGenerativeAI(config.geminiKey);
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'models/gemini-2.5-flash' });
 
-    // Converte buffer para base64
     const base64 = imageBuffer.toString('base64');
-    // Detecta mimeType correto pelos bytes do buffer
+    Logger.command(null, null, `${logPrefix} Base64: ${(base64.length / 1024).toFixed(1)}KB`);
+
     let mimeType = 'image/jpeg';
     if (imageBuffer[0] === 0x89 && imageBuffer[1] === 0x50) mimeType = 'image/png';
     else if (imageBuffer[0] === 0x47 && imageBuffer[1] === 0x49) mimeType = 'image/gif';
     else if (imageBuffer[0] === 0x52 && imageBuffer[1] === 0x49) mimeType = 'image/webp';
+    Logger.command(null, null, `${logPrefix} mimeType detectado: ${mimeType}`);
 
     const prompt = `
 Analise esta imagem e responda APENAS com um JSON neste formato:
@@ -59,41 +62,65 @@ Considere SFW (nsfw: false) se for:
 - Memes, texto, paisagens, comidas, etc.
 `;
 
+    Logger.command(null, null, `${logPrefix} Chamando Gemini API...`);
     const result = await model.generateContent([
       { text: prompt },
       { inlineData: { data: base64, mimeType } }
     ]);
 
     const text = result.response.text();
+    Logger.command(null, null, `${logPrefix} Resposta Gemini: ${text.slice(0, 100)}`);
 
-    // Extrai JSON da resposta
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
-      Logger.warn(`Resposta inesperada do Gemini: ${text.slice(0, 100)}`);
+      Logger.warn(`${logPrefix} Resposta inesperada do Gemini: ${text.slice(0, 100)}`);
       return { isNSFW: false, detalhes: 'Resposta inválida' };
     }
 
     const parsed = JSON.parse(jsonMatch[0]);
+    Logger.command(null, null, `${logPrefix} Resultado: nsfw=${parsed.nsfw}, categoria=${parsed.categoria}, confianca=${parsed.confianca}`);
 
     return {
       isNSFW: parsed.nsfw === true,
       detalhes: `${parsed.categoria || 'desconhecida'} (${((parsed.confianca || 0) * 100).toFixed(0)}%) - ${parsed.motivo || ''}`
     };
   } catch (err) {
-    Logger.warn(`Erro na API Gemini: ${err.message}`);
+    Logger.warn(`${logPrefix} Erro na API Gemini: ${err.message}`);
+    if (err.stack) Logger.warn(`${logPrefix} Stack: ${err.stack.slice(0, 200)}`);
     return { isNSFW: false, detalhes: `Erro: ${err.message}` };
   }
 }
 
 async function deleteAndWarn(ctx, nome) {
-  try { await ctx.deleteMessage(); } catch (e) {}
-  const warning = await ctx.reply(
-    `🔞 *${nome}*, conteúdo impróprio não é permitido!`,
-    { parse_mode: 'Markdown' }
-  );
-  setTimeout(async () => {
-    try { await ctx.deleteMessage(warning.message_id); } catch (e) {}
-  }, 5000);
+  try {
+    // Verifica se o bot é admin antes de tentar deletar
+    const botMember = await ctx.getChatMember(ctx.botInfo.id);
+    if (botMember.status !== 'administrator' && botMember.status !== 'creator') {
+      if (!warnedNoAdmin.has(ctx.chat.id)) {
+        warnedNoAdmin.add(ctx.chat.id);
+        await ctx.reply('⚠️ *Preciso ser admin do grupo* para apagar conteúdo impróprio!');
+      }
+      return;
+    }
+
+    await ctx.deleteMessage();
+    const warning = await ctx.reply(
+      `🔞 *${nome}*, conteúdo impróprio não é permitido!`,
+      { parse_mode: 'Markdown' }
+    );
+    setTimeout(async () => {
+      try { await ctx.deleteMessage(warning.message_id); } catch (e) {}
+    }, 5000);
+  } catch (e) {
+    if (e.description?.includes('not enough rights')) {
+      if (!warnedNoAdmin.has(ctx.chat.id)) {
+        warnedNoAdmin.add(ctx.chat.id);
+        await ctx.reply('⚠️ *Preciso ser admin do grupo* para apagar conteúdo impróprio!');
+      }
+    } else {
+      Logger.warn(`deleteAndWarn: erro ao deletar: ${e.message}`);
+    }
+  }
 }
 
 function loadData() {
@@ -107,47 +134,77 @@ function isEnabled(chatId) {
 }
 
 async function antiPornoMiddleware(ctx, next) {
-  if (!ctx.chat?.type?.includes('group') || !isEnabled(ctx.chat.id)) {
+  if (!ctx.chat?.type?.includes('group')) {
+    Logger.command(ctx.from?.id, ctx.from?.first_name, '[DEBUG-AP] Não é grupo, pulando');
     return next();
   }
 
-  const hasMidia = ctx.message?.photo || ctx.message?.video || ctx.message?.sticker;
-  if (!hasMidia) return next();
+  const enabled = isEnabled(ctx.chat.id);
+  Logger.command(ctx.from?.id, ctx.from?.first_name, `[DEBUG-AP] Grupo: ${ctx.chat.id}, ativado: ${enabled}`);
 
-  // Anti-porno afeta todo mundo, inclusive admins
+  if (!enabled) return next();
+
+  const hasMidia = ctx.message?.photo || ctx.message?.video || ctx.message?.sticker;
+  Logger.command(ctx.from?.id, ctx.from?.first_name, `[DEBUG-AP] Tem midia: ${!!hasMidia}, type: ${ctx.message?.photo ? 'foto' : ctx.message?.video ? 'video' : ctx.message?.sticker ? 'sticker' : 'nenhuma'}`);
+
+  if (!hasMidia) return next();
 
   const nome = ctx.from.first_name || 'Usuário';
   let fileId = null;
   let tipo = '';
 
   if (ctx.message.sticker) {
+    Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Sticker: animated=${ctx.message.sticker.is_animated}, video=${ctx.message.sticker.is_video}`);
+    if (ctx.message.sticker.is_animated || ctx.message.sticker.is_video) {
+      Logger.group(ctx.chat.id, ctx.chat.title, `⏭️ Figurinha animada/video de ${nome} pulada`);
+      return next();
+    }
     fileId = ctx.message.sticker.file_id;
     tipo = 'figurinha';
   } else if (ctx.message.video) {
     fileId = ctx.message.video.thumb?.file_id;
     tipo = 'vídeo';
+    Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Video thumb file_id: ${fileId ? fileId.slice(0,20)+'...' : 'NULL'}`);
   } else if (ctx.message.photo) {
     fileId = ctx.message.photo[ctx.message.photo.length - 1].file_id;
     tipo = 'foto';
+    Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Foto file_id: ${fileId.slice(0,20)}...`);
   }
 
-  if (!fileId) return next();
+  if (!fileId) {
+    Logger.command(ctx.from?.id, nome, '[DEBUG-AP] fileId NULL, pulando');
+    return next();
+  }
 
   Logger.group(ctx.chat.id, ctx.chat.title, `Verificando ${tipo} de ${nome}...`);
 
   try {
+    Logger.command(ctx.from?.id, nome, '[DEBUG-AP] Obtendo file link...');
     const link = await ctx.telegram.getFileLink(fileId);
-    const response = await axios.get(link.href, { responseType: 'arraybuffer' });
-    const imageBuffer = Buffer.from(response.data);
+    Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Link: ${link.href.slice(0, 50)}...`);
 
-    const result = await checkNSFW(imageBuffer);
+    Logger.command(ctx.from?.id, nome, '[DEBUG-AP] Baixando imagem...');
+    const response = await axios.get(link.href, { responseType: 'arraybuffer' });
+    Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Baixado: ${response.data.length} bytes`);
+
+    const imageBuffer = Buffer.from(response.data);
+    const logPrefix = `[DEBUG-AP ${ctx.chat.id}]`;
+
+    Logger.command(ctx.from?.id, nome, '[DEBUG-AP] Verificando NSFW...');
+    const result = await checkNSFW(imageBuffer, logPrefix);
+
+    Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Resultado: isNSFW=${result.isNSFW}, detalhes=${result.detalhes}`);
 
     if (result.isNSFW) {
       await deleteAndWarn(ctx, nome);
       Logger.group(ctx.chat.id, ctx.chat.title, `${tipo} NSFW bloqueado de ${nome} (${result.detalhes})`);
       return;
     }
+
+    Logger.command(ctx.from?.id, nome, '[DEBUG-AP] Conteudo seguro, permitindo');
   } catch (e) {
+    Logger.command(ctx.from?.id, nome, `[DEBUG-AP] ❌ ERRO: ${e.message}`);
+    if (e.stack) Logger.command(ctx.from?.id, nome, `[DEBUG-AP] Stack: ${e.stack.slice(0, 200)}`);
     Logger.warn(`Erro no anti-porno: ${e.message}`);
   }
 
@@ -193,10 +250,7 @@ async function antiPornoHandler(ctx) {
   data.enabledGroups.push(ctx.chat.id);
   saveData(data);
   Logger.group(ctx.chat.id, ctx.chat.title, 'Anti-porno ATIVADO');
-  return ctx.reply(
-    '✅ *Anti-porno ativado!* Usando Google Gemini AI para detectar conteúdo impróprio.',
-    { parse_mode: 'Markdown' }
-  );
+  return ctx.reply('✅ Anti-porno ativado!');
 }
 
 module.exports = {
